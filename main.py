@@ -20,6 +20,8 @@ def build_excuse() -> str:
     )
     if not 1 <= len(line) <= 280:
         raise ValueError(f"excuse is {len(line)} characters, outside 1-280")
+    if "\n" in line or line != line.strip():
+        raise ValueError("excuse must be exactly one clean line")
     return line
 
 
